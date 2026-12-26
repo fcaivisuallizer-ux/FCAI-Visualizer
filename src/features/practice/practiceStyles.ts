@@ -326,6 +326,7 @@ export const PROGRESS_BAR_CLASS = 'block h-full rounded-[inherit] bg-accent tran
 
 export const CARD_CLASS = [
   'rounded-[20px] border border-border bg-surface p-[clamp(20px,3vw,32px)]',
+  'animate-[heroRise_0.32s_ease_both] motion-reduce:animate-none',
   'max-sm:rounded-[16px] max-sm:px-[15px] max-sm:py-[18px]',
 ].join(' ');
 
@@ -357,7 +358,8 @@ export const OPTIONS_CLASS = 'grid gap-2';
 const OPTION_BASE = [
   'flex min-h-[52px] items-center gap-3 rounded-[12px] border px-3.5 py-[11px]',
   'text-start text-[13px] leading-[1.5]',
-  'transition-[border-color,background-color] duration-150',
+  'transition-[transform,border-color,background-color] duration-150',
+  'active:scale-[0.985] motion-reduce:active:scale-100',
   '[&>span:nth-child(2)]:flex-1',
   'max-sm:min-h-[50px] max-sm:text-[12px]',
 ].join(' ');

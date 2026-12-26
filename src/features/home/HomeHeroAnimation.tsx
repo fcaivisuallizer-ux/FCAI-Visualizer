@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion, subscribeReducedMotion } from '../../shared/motion/motionPreference';
 import {
   Binary,
   Code2,
@@ -646,9 +647,7 @@ export default function HomeHeroAnimation() {
   const t = useT();
   const visualRef = useRef(null);
   const [sceneIndex, setSceneIndex] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
   const [isInView, setIsInView] = useState(true);
   const [isPageVisible, setIsPageVisible] = useState(
     () => document.visibilityState === 'visible',
@@ -658,12 +657,7 @@ export default function HomeHeroAnimation() {
   const Icon = activeScene.icon;
   const shouldAnimate = !reducedMotion && isInView && isPageVisible;
 
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
-    preference.addEventListener('change', handleChange);
-    return () => preference.removeEventListener('change', handleChange);
-  }, []);
+  useEffect(() => subscribeReducedMotion(setReducedMotion), []);
 
   useEffect(() => {
     const handleVisibilityChange = () => {

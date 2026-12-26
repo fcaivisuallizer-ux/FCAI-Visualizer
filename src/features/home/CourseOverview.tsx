@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, Sparkles } from 'lucide-react';
 import { Link } from 'react-router';
 import TopicCard from './TopicCard';
 import CourseHeroVisual from './CourseHeroVisual';
+import CourseMark from '../../marks/CourseMark';
 import { topicRoute } from '../../app/routes';
 import { useT } from '../../hooks/useT';
 import {
@@ -58,9 +59,10 @@ export interface CourseOverviewProps {
 export default function CourseOverview({ course, backTo = '/', backLabelKey = 'catalog:back' }: CourseOverviewProps) {
   const t = useT();
   const Icon = course.icon;
+  const courseTitle = t(`catalog:course.${course.id}.title`);
 
   return (
-    <div className={`mx-auto w-[min(100%,1480px)] min-h-full p-[clamp(20px,3vw,40px)] max-[640px]:px-4 animate-in pt-[23px] pb-16 max-sm:pt-[19px] ${OVERVIEW_TONES[course.color as keyof typeof OVERVIEW_TONES] ?? ''}`}>
+    <div className={`mx-auto w-[min(100%,1480px)] min-h-full p-[clamp(20px,3vw,40px)] max-[640px]:px-4 animate-in fade-in slide-in-from-bottom-2 duration-300 pt-[23px] pb-16 max-sm:pt-[19px] ${OVERVIEW_TONES[course.color as keyof typeof OVERVIEW_TONES] ?? ''}`}>
       <Link
         className="mb-[18px] inline-flex items-center gap-[7px] text-[11px] font-[750] text-muted-foreground hover:text-link"
         to={backTo}
@@ -72,7 +74,10 @@ export default function CourseOverview({ course, backTo = '/', backLabelKey = 'c
           <span className={EYEBROW_CLASS}>
             <BookOpen size={14} /> {t(`catalog:course.${course.id}.eyebrow`)} · FCAI-CU
           </span>
-          <h1 className={TITLE_CLASS}>{t(`catalog:course.${course.id}.title`)}</h1>
+          <div className="mt-3 mb-2 flex items-center gap-3.5">
+            <CourseMark mark={course.mark} alt={courseTitle} className="size-12 sm:size-14" />
+            <h1 className={`${TITLE_CLASS} mt-0 mb-0`}>{courseTitle}</h1>
+          </div>
           <p className="m-0 max-w-[590px] text-xs leading-[1.7] text-muted-foreground">
             {t(`catalog:course.${course.id}.description`)}
           </p>

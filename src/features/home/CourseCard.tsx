@@ -2,6 +2,7 @@ import type { Course } from '../../data/courses';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { useT } from '../../hooks/useT';
+import CourseMark from '../../marks/CourseMark';
 import { COURSE_TONES } from './homeStyles';
 
 const CARD_CLASS = [
@@ -13,11 +14,7 @@ const CARD_CLASS = [
   'dark:hover:border-[var(--accent-border)]',
   '[&:nth-child(2)]:[animation-delay:0.06s] [&:nth-child(3)]:[animation-delay:0.12s]',
   '[&:nth-child(4)]:[animation-delay:0.18s] [&:nth-child(5)]:[animation-delay:0.24s]',
-].join(' ');
-
-const ICON_CLASS = [
-  'grid size-[47px] place-items-center rounded-[12px]',
-  'bg-[var(--course-tint)] text-[var(--course-color)]',
+  '[&:nth-child(6)]:[animation-delay:0.3s] [&:nth-child(7)]:[animation-delay:0.36s]',
 ].join(' ');
 
 const CTA_CLASS = [
@@ -59,16 +56,16 @@ export interface CourseCardProps {
 
 export default function CourseCard({ course, to }: CourseCardProps) {
   const t = useT();
-  const Icon = course.icon;
+  const courseTitle = t(`catalog:course.${course.id}.title`);
 
   return (
     <Link to={to} className={`${CARD_CLASS} ${COURSE_TONES[course.color as keyof typeof COURSE_TONES] ?? ''}`}>
       <div className="flex items-center justify-between">
-        <span className={ICON_CLASS}><Icon size={25} strokeWidth={1.8} /></span>
+        <CourseMark mark={course.mark} alt={courseTitle} className="size-[47px]" />
         <span className={CTA_CLASS} aria-hidden="true"><ArrowUpRight size={19} /></span>
       </div>
       <span className={EYEBROW_CLASS}>{t(`catalog:course.${course.id}.eyebrow`)}</span>
-      <h2 className={TITLE_CLASS}>{t(`catalog:course.${course.id}.title`)}</h2>
+      <h2 className={TITLE_CLASS}>{courseTitle}</h2>
       <p className={BODY_CLASS}>{t(`catalog:course.${course.id}.description`)}</p>
       <div className={FOOTER_CLASS}>
         <span>

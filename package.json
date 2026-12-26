@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/validate-courses.mjs && vite build",
     "lint": "eslint .",
     "typecheck": "tsc",
     "i18n:check": "node scripts/i18n-check.mjs",

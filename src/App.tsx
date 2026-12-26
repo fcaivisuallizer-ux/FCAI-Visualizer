@@ -1,11 +1,13 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import type { ComponentType } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
+import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { Skeleton } from './components/ui/skeleton';
 import Layout from './shared/layout/Layout';
 import { LocaleProvider } from './i18n/LocaleProvider';
 import { ROUTES } from './app/routes';
+import { isMotionForced, syncMotionForceAttribute } from './shared/motion/motionPreference';
 
 const ROUTE_COMPONENTS = new Map(
   ROUTES
@@ -42,32 +44,51 @@ function RouteFallback() {
   );
 }
 
+function MotionShell({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const forced = isMotionForced();
+
+  useEffect(() => {
+    syncMotionForceAttribute();
+  }, [location.search]);
+
+  return (
+    <MotionConfig reducedMotion={forced ? 'never' : 'user'}>
+      {children}
+    </MotionConfig>
+  );
+}
+
 export default function App() {
+  syncMotionForceAttribute();
+
   return (
     <BrowserRouter>
-      <LocaleProvider>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<Layout />}>
-              {ROUTES.map((route) => {
-                const Component = ROUTE_COMPONENTS.get(route.id);
-                if (!Component) return null;
-                if (route.index) {
-                  return <Route key={route.id} index element={<Component />} />;
-                }
-                const path = route.path === '*' ? '*' : route.path.replace(/^\//, '');
-                return (
-                  <Route
-                    key={route.id}
-                    path={path}
-                    element={<Component {...route.props} />}
-                  />
-                );
-              })}
-            </Route>
-          </Routes>
-        </Suspense>
-      </LocaleProvider>
+      <MotionShell>
+        <LocaleProvider>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Layout />}>
+                {ROUTES.map((route) => {
+                  const Component = ROUTE_COMPONENTS.get(route.id);
+                  if (!Component) return null;
+                  if (route.index) {
+                    return <Route key={route.id} index element={<Component />} />;
+                  }
+                  const path = route.path === '*' ? '*' : route.path.replace(/^\//, '');
+                  return (
+                    <Route
+                      key={route.id}
+                      path={path}
+                      element={<Component {...route.props} />}
+                    />
+                  );
+                })}
+              </Route>
+            </Routes>
+          </Suspense>
+        </LocaleProvider>
+      </MotionShell>
       <Analytics />
     </BrowserRouter>
   );
