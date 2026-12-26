@@ -16,7 +16,8 @@
       "information-theory-compression": "Compression",
       "graph-algorithms": "Graph algorithms",
       "searching-algorithms": "Searching",
-      "algorithm-execution": "Algorithm trace"
+      "algorithm-execution": "Algorithm trace",
+      "computer-organization": "Computer Organization"
     }
   },
   "courses": {
