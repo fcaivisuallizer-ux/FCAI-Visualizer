@@ -1,7 +1,9 @@
 // @ts-check
 
+import { useEffect, useState } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { useT } from '@/hooks/useT';
+import { prefersReducedMotion } from '@/shared/motion/motionPreference';
 import {
   BTN_PRIMARY_CLASS,
   BTN_SECONDARY_CLASS,
@@ -47,8 +49,28 @@ export default function PracticeResults({
 }: PracticeResultsProps) {
   const t = useT('practice');
   const accuracy = answers.length ? Math.round((correctCount / answers.length) * 100) : 0;
+  const [displayAccuracy, setDisplayAccuracy] = useState(() => (prefersReducedMotion() ? accuracy : 0));
   const missed = answers.filter((answer) => !answer.isCorrect);
   const tone = accuracy >= 80 ? 'excellent' : accuracy >= 50 ? 'good' : 'keepGoing';
+
+  useEffect(() => {
+    if (prefersReducedMotion() || accuracy === 0) return undefined;
+    let frameId = 0;
+    const duration = 550;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayAccuracy(Math.round(accuracy * eased));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [accuracy]);
+
+  const shownAccuracy = prefersReducedMotion() || accuracy === 0 ? accuracy : displayAccuracy;
 
   return (
     <div className={PAGE_NARROW_CLASS}>
@@ -57,9 +79,9 @@ export default function PracticeResults({
         <h1 className={RESULTS_TITLE_CLASS}>{t('hub.results.title')}</h1>
         <p className={RESULTS_COPY_CLASS}>{t(`hub.results.${tone}`)}</p>
 
-        <div className={SCORE_RING_CLASS} style={{ '--score': `${accuracy}%` }} role="img" aria-label={t('hub.results.accuracy')}>
+        <div className={SCORE_RING_CLASS} style={{ '--score': `${shownAccuracy}%` }} role="img" aria-label={t('hub.results.accuracy')}>
           <div>
-            <strong>{accuracy}%</strong>
+            <strong>{shownAccuracy}%</strong>
             <span>{t('hub.results.accuracy')}</span>
           </div>
         </div>

@@ -5,6 +5,8 @@ import { Button } from '../../components/ui/button';
 import { SidebarTrigger } from '../../components/ui/sidebar';
 import { useT } from '../../hooks/useT';
 import { matchRoute, resolveRouteTitleKey } from '../../app/routes';
+import { COURSES } from '../../data/courses';
+import CourseMark from '../../marks/CourseMark';
 import LanguageSwitcher from './LanguageSwitcher';
 import { allVideosNewestFirst, videosForTopic } from '../../../content/videos';
 import { useVideoMetadata } from '../../features/videos/hooks/useVideoMetadata';
@@ -36,6 +38,7 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
   const title = t(resolveRouteTitleKey(route, params) ?? 'notFound.title');
   const navCourse = route.nav?.course;
   const navTopic = route.nav?.topic;
+  const activeCourse = navCourse ? COURSES.find((course) => course.id === navCourse) : undefined;
   const isVideosPage = location.pathname === '/videos';
   // Videos for the current route: the topic's own videos, or all videos on
   // /videos. Kept in a memo so the metadata effect does not rerun each render.
@@ -57,7 +60,12 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
         <p className="mb-[3px] truncate text-[9px] font-extrabold uppercase leading-[normal] tracking-[.14em] text-text-muted">
           {t('header.eyebrow')}
         </p>
-        <div className="truncate font-display text-[16px] font-[750] tracking-[-.02em] text-foreground">{title}</div>
+        <div className="flex min-w-0 items-center gap-2">
+          {activeCourse && (
+            <CourseMark mark={activeCourse.mark} decorative className="size-5" />
+          )}
+          <div className="truncate font-display text-[16px] font-[750] tracking-[-.02em] text-foreground">{title}</div>
+        </div>
       </div>
 
       <LanguageSwitcher />

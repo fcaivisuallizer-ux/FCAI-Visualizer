@@ -1,0 +1,9 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="13" fill="var(--accent)" />
+  <g stroke="var(--surface)" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M16 24 H32" opacity="0.6" />
+    <rect x="9" y="18" width="9" height="12" rx="2.5" fill="var(--surface)" />
+    <rect x="19.5" y="18" width="9" height="12" rx="2.5" fill="var(--accent)" />
+    <rect x="30" y="18" width="9" height="12" rx="2.5" fill="var(--surface)" />
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="13" fill="var(--accent)" />
+  <g stroke="var(--surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <ellipse cx="24" cy="15" rx="12" ry="4.5" fill="var(--surface)" fill-opacity="0.22" />
+    <path d="M12 15 V33 C12 35.5 17.4 37.5 24 37.5 C30.6 37.5 36 35.5 36 33 V15" />
+    <path d="M12 24 C12 26.5 17.4 28.5 24 28.5 C30.6 28.5 36 26.5 36 24" opacity="0.75" />
+  </g>
+</svg>

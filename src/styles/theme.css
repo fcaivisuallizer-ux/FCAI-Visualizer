@@ -303,6 +303,11 @@
   to { opacity: 1; transform: none; }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 @keyframes heroFloat {
   0%, 100% { transform: translateY(0) rotate(-.4deg); }
   50% { transform: translateY(-8px) rotate(.4deg); }

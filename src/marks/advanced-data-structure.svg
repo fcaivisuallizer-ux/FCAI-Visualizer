@@ -1,0 +1,13 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="13" fill="var(--accent)" />
+  <g stroke="var(--surface)" stroke-width="2" stroke-linecap="round" opacity="0.6">
+    <path d="M24 13 L15 23 M24 13 L33 23 M15 23 L11 34 M15 23 L19 34 M33 23 L29 34 M33 23 L37 34" />
+  </g>
+  <circle cx="24" cy="13" r="3.4" fill="var(--surface)" />
+  <circle cx="15" cy="23" r="2.8" fill="var(--surface)" />
+  <circle cx="33" cy="23" r="2.8" fill="var(--surface)" />
+  <circle cx="11" cy="34" r="2.2" fill="var(--surface)" />
+  <circle cx="19" cy="34" r="2.2" fill="var(--surface)" />
+  <circle cx="29" cy="34" r="2.2" fill="var(--surface)" />
+  <circle cx="37" cy="34" r="2.2" fill="var(--surface)" />
+</svg>

@@ -93,7 +93,7 @@ export default function PracticeSession({
       {!current ? (
         <p className={LOADING_CLASS}>{t('hub.loading')}</p>
       ) : (
-        <section className={CARD_CLASS}>
+        <section key={current.id} className={CARD_CLASS}>
           <div className={CARD_META_CLASS}>
             <span className={(LEVEL_TONES as Record<string, string>)[current.difficulty] ?? LEVEL_CLASS}>
               {t(`hub.levels.${current.difficulty}`)}

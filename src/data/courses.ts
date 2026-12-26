@@ -24,6 +24,7 @@ import { computerOrganizationTopics } from '../features/computer-organization/to
 // tables (`src/app/routes.js`); `topicRoute()` joins the two by course/topic id.
 export const dataStructureCourse = {
   id: 'data-structure',
+  mark: 'data-structure',
   heroArt: 'data-structures',
   title: 'Data Structure',
   eyebrow: 'Core course',
@@ -93,6 +94,7 @@ export const dataStructureCourse = {
 
 export const advancedDataStructureCourse = {
   id: 'advanced-data-structure',
+  mark: 'advanced-data-structure',
   heroArt: 'advanced-structures',
   title: 'Advanced Data Structure',
   eyebrow: 'Advanced course',
@@ -204,6 +206,7 @@ export const advancedDataStructureCourse = {
 
 export const algorithmDesignCourse = {
   id: 'algorithms',
+  mark: 'algorithms',
   heroArt: 'algorithms',
   title: 'Algorithm Analysis & Design',
   eyebrow: 'Algorithms course',
@@ -231,6 +234,7 @@ export const algorithmDesignCourse = {
 
 export const operatingSystemsCourse = {
   id: 'operating-systems',
+  mark: 'operating-systems',
   heroArt: 'operating-systems',
   title: 'Operating Systems',
   eyebrow: 'Systems course',
@@ -252,6 +256,7 @@ export const operatingSystemsCourse = {
 
 export const informationTheoryCourse = {
   id: 'information-theory-compression',
+  mark: 'information-theory-compression',
   heroArt: 'compression',
   title: 'Information Theory & Data Compression',
   eyebrow: 'Compression course',
@@ -279,6 +284,7 @@ export const informationTheoryCourse = {
 
 export const fileManagementCourse = {
   id: 'file-management',
+  mark: 'file-management',
   heroArt: 'file-management',
   title: 'File Management & Processing',
   eyebrow: 'Storage course',
@@ -299,6 +305,7 @@ export const fileManagementCourse = {
 
 export const computerOrganizationCourse = {
   id: 'computer-organization',
+  mark: 'computer-organization',
   heroArt: 'computer-organization',
   title: 'Computer Organization',
   eyebrow: 'Architecture course',

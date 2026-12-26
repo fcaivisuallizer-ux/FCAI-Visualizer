@@ -23,6 +23,16 @@
  * both (legacy `.x:hover, .x:focus-visible` rule pairs). */
 @custom-variant hocus (&:hover, &:focus-visible);
 
+/* Respect prefers-reduced-motion unless the hidden `?motion=force` debug flag
+ * sets `data-motion="force"` on <html>. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    &:where(html:not([data-motion="force"]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Theme-wide element defaults live here, not in `base.css`, because they are
  * theme selectors. They sit in `@layer base` so utilities still win, and the
  * selectors are written out rather than using `@variant dark`: a block variant

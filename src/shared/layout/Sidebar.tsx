@@ -20,6 +20,7 @@ import { COURSES } from '../../data/courses';
 import { courseHomeRoute, navRoutes } from '../../app/routes';
 import { SIDEBAR_MEDIA_QUERY } from './layoutStore';
 import Logo from './Logo';
+import CourseMark from '../../marks/CourseMark';
 import { YOUTUBE_CHANNEL_URL } from '../../../content/videos';
 
 const NAV = navRoutes();
@@ -165,7 +166,6 @@ export default function Sidebar() {
             <SidebarGroupContent>
               {COURSE_SECTIONS.map(({ course, heading, topics }) => {
                 if (!heading?.nav) return null;
-                const HeadingIcon = heading.nav.icon;
                 return (
                   <div className="my-1 mb-2" key={course.id}>
                     <SidebarMenu>
@@ -177,7 +177,7 @@ export default function Sidebar() {
                             title={t(heading.nav.labelKey)}
                             aria-label={t(heading.nav.labelKey)}
                           >
-                            <HeadingIcon size={17} aria-hidden="true" />
+                            <CourseMark mark={course.mark} decorative className="size-[18px]" />
                             <span className={ROW_LABEL_CLASS}>{t(heading.nav.labelKey)}</span>
                           </Link>
                         </SidebarMenuButton>

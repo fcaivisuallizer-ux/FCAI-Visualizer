@@ -83,9 +83,9 @@
  * cascade layer, and `!important` is not allowed, so only an unlayered
  * universal reset can neutralise them for users who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="force"]) *,
+  html:not([data-motion="force"]) *::before,
+  html:not([data-motion="force"]) *::after {
     scroll-behavior: auto;
     animation-duration: .01ms;
     animation-iteration-count: 1;
