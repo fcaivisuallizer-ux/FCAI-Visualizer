@@ -21,6 +21,7 @@ const SCENES = [
   { id: 'algorithm-execution', icon: Code2, stat: 'TRACE · 04', meta: 'STEP / STEP' },
   { id: 'operating-systems', icon: Cpu, stat: 'P1–P4', meta: 'FCFS / RR' },
   { id: 'information-theory-compression', icon: Binary, stat: 'BITS · 14', meta: '−38%' },
+  { id: 'computer-organization', icon: Cpu, stat: 'MIPS · 5-STAGE', meta: 'IF → WB' },
 ];
 
 const TREE_NODES = [
@@ -544,6 +545,27 @@ function CompressionScene() {
   );
 }
 
+function ComputerOrganizationScene() {
+  const stages = ['IF', 'ID', 'EX', 'MEM', 'WB'];
+  return (
+    <div className={`${OS_CLASS} grid justify-items-center gap-4`}>
+      <span className={FLOW_LABEL}>MIPS 5-STAGE PIPELINE</span>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {stages.map((stage, index) => (
+          <div className="flex items-center gap-2" key={stage}>
+            <span className={FLOW_NODE} style={{ '--i': index }}>{stage}</span>
+            {index < stages.length - 1 && (
+              <span className="h-[2px] w-4 rounded-full bg-border" aria-hidden="true" />
+            )}
+          </div>
+        ))}
+      </div>
+      <div className={EXECUTION_METER}><i /></div>
+      <div className={COMPRESSION_CAPTION}><span>DATAPATH PIPELINE</span><b>CPI ≈ 1.0</b></div>
+    </div>
+  );
+}
+
 const SCENE_COMPONENTS = {
   'data-structure': DataStructureScene,
   algorithms: SortingScene,
@@ -552,6 +574,7 @@ const SCENE_COMPONENTS = {
   'algorithm-execution': ExecutionScene,
   'operating-systems': OperatingSystemScene,
   'information-theory-compression': CompressionScene,
+  'computer-organization': ComputerOrganizationScene,
 };
 
 /* ── Hero chrome ─────────────────────────────────────────────────────────── */
@@ -639,8 +662,8 @@ const SEQUENCE_TRACK_CLASS = 'mt-3 flex gap-[5px] max-sm:mt-2.5 max-sm:gap-1';
 const SEGMENT_CLASS = 'relative block h-[3px] flex-1 overflow-hidden rounded-full bg-border';
 
 const SEGMENT_FILL_CLASS = [
-  'absolute inset-0 block origin-left rounded-[inherit] bg-accent',
-  'animate-[sceneProgress_var(--scene-duration)_linear_both] motion-reduce:animate-none',
+  'absolute inset-0 block origin-left scale-x-0 rounded-[inherit] bg-accent',
+  'animate-[sceneProgress_6.6s_linear_both] motion-reduce:animate-none motion-reduce:scale-x-100',
 ].join(' ');
 
 export default function HomeHeroAnimation() {
@@ -727,9 +750,10 @@ export default function HomeHeroAnimation() {
             return (
               <span key={scene.id} className={SEGMENT_CLASS}>
                 <i
+                  key={`${scene.id}-${isActive ? 'active' : 'idle'}`}
                   className={isActive ? SEGMENT_FILL_CLASS : 'absolute inset-0 block origin-left rounded-[inherit] bg-accent'}
                   style={{
-                    '--scene-duration': `${SCENE_DURATION}ms`,
+                    animationDuration: isActive ? `${SCENE_DURATION}ms` : undefined,
                     transform: isActive ? undefined : `scaleX(${isComplete ? 1 : 0})`,
                   }}
                 />
